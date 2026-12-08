@@ -1,0 +1,545 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont,
+      "Segoe UI", Roboto, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, SFMono-Regular,
+      Menlo, Monaco, Consolas, monospace;
+
+    --bg-canvas-light: #f4f7fb;
+    --bg-canvas-dark: #07090e;
+    --bg-sidebar-light: #edf1f7;
+    --bg-sidebar-dark: #0c1018;
+    --bg-surface-light: #ffffff;
+    --bg-surface-dark: #111622;
+    --bg-elevated-light: #ffffff;
+    --bg-elevated-dark: #171e2e;
+    --bg-hover-light: #e2e8f2;
+    --bg-hover-dark: #1c2436;
+
+    --text-primary-light: #0f172a;
+    --text-primary-dark: #f1f5f9;
+    --text-secondary-light: #475569;
+    --text-secondary-dark: #94a3b8;
+    --text-muted-light: #64748b;
+    --text-muted-dark: #64748b;
+
+    --border-subtle-light: rgba(15, 23, 42, 0.12);
+    --border-subtle-dark: rgba(148, 163, 184, 0.16);
+    --border-strong-light: rgba(15, 23, 42, 0.24);
+    --border-strong-dark: rgba(148, 163, 184, 0.3);
+
+    --accent-light: #0284c7;
+    --accent-dark: #38bdf8;
+    --accent-secondary-light: #4f46e5;
+    --accent-secondary-dark: #818cf8;
+    --accent-text-light: #ffffff;
+    --accent-text-dark: #04131e;
+
+    --danger-light: #dc2626;
+    --danger-dark: #f87171;
+    --success-light: #059669;
+    --success-dark: #34d399;
+    --warning-light: #d97706;
+    --warning-dark: #fbbf24;
+
+    --bg-canvas: var(--bg-canvas-light);
+    --bg-sidebar: var(--bg-sidebar-light);
+    --bg-surface: var(--bg-surface-light);
+    --bg-elevated: var(--bg-elevated-light);
+    --bg-hover: var(--bg-hover-light);
+
+    --text-primary: var(--text-primary-light);
+    --text-secondary: var(--text-secondary-light);
+    --text-muted: var(--text-muted-light);
+
+    --border-subtle: var(--border-subtle-light);
+    --border-strong: var(--border-strong-light);
+
+    --accent-primary: var(--accent-light);
+    --accent-secondary: var(--accent-secondary-light);
+    --accent-contrast: var(--accent-text-light);
+
+    --danger: var(--danger-light);
+    --success: var(--success-light);
+    --warning: var(--warning-light);
+
+    --scrollbar-track: #e6ebf2;
+    --scrollbar-thumb: #7b889c;
+
+    /* MANDATORY: Keep base root color-scheme as light dark */
+    color-scheme: light dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-canvas: var(--bg-canvas-dark);
+      --bg-sidebar: var(--bg-sidebar-dark);
+      --bg-surface: var(--bg-surface-dark);
+      --bg-elevated: var(--bg-elevated-dark);
+      --bg-hover: var(--bg-hover-dark);
+      --text-primary: var(--text-primary-dark);
+      --text-secondary: var(--text-secondary-dark);
+      --text-muted: var(--text-muted-dark);
+      --border-subtle: var(--border-subtle-dark);
+      --border-strong: var(--border-strong-dark);
+      --accent-primary: var(--accent-dark);
+      --accent-secondary: var(--accent-secondary-dark);
+      --accent-contrast: var(--accent-text-dark);
+      --danger: var(--danger-dark);
+      --success: var(--success-dark);
+      --warning: var(--warning-dark);
+      --scrollbar-track: #101521;
+      --scrollbar-thumb: #4b5873;
+    }
+  }
+
+  @supports (color: light-dark(white, black)) {
+    :root {
+      --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+      --bg-sidebar: light-dark(var(--bg-sidebar-light), var(--bg-sidebar-dark));
+      --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+      --bg-elevated: light-dark(var(--bg-elevated-light), var(--bg-elevated-dark));
+      --bg-hover: light-dark(var(--bg-hover-light), var(--bg-hover-dark));
+      --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+      --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+      --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+      --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+      --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+      --accent-primary: light-dark(var(--accent-light), var(--accent-dark));
+      --accent-secondary: light-dark(var(--accent-secondary-light), var(--accent-secondary-dark));
+      --accent-contrast: light-dark(var(--accent-text-light), var(--accent-text-dark));
+      --danger: light-dark(var(--danger-light), var(--danger-dark));
+      --success: light-dark(var(--success-light), var(--success-dark));
+      --warning: light-dark(var(--warning-light), var(--warning-dark));
+      --scrollbar-track: light-dark(#e6ebf2, #101521);
+      --scrollbar-thumb: light-dark(#7b889c, #4b5873);
+    }
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    accent-color: var(--accent-primary);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    scrollbar-width: auto;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    line-height: 1.55;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--accent-primary) 28%, transparent);
+    color: var(--text-primary);
+  }
+
+  :where(a:any-link, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Visually hidden utility (Modern Web Guidance) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Native Modal Dialogs (Modern Web Guidance) */
+dialog.aether-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 1.125rem;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  width: min(94vw, 42rem);
+  max-height: min(88dvh, 48rem);
+  box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+dialog.aether-dialog.aether-dialog-sm {
+  width: min(94vw, 28rem);
+}
+
+dialog.aether-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.aether-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.aether-dialog::backdrop {
+  background: rgba(3, 6, 14, 0.68);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Mobile Swipeable Navigation Drawer (Modern Web Guidance) */
+.aether-drawer {
+  --drawer-width: min(20.5rem, 84dvw, 100dvw - 24px);
+  --drawer-backdrop: 0;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.aether-drawer::backdrop {
+  background: #000;
+  opacity: calc(var(--drawer-backdrop) * 0.62);
+}
+
+.aether-drawer-scroller {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--drawer-width) 100%;
+  overflow-x: scroll;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aether-drawer-scroller {
+    scroll-behavior: smooth;
+  }
+}
+
+.aether-drawer-scroller::after {
+  content: "";
+  scroll-snap-align: end;
+  scroll-initial-target: nearest;
+}
+
+.aether-drawer-sheet {
+  display: grid;
+  grid-template-rows: 1fr;
+  height: 100svh;
+  background: var(--bg-sidebar);
+  color: var(--text-primary);
+  border-inline-end: 1px solid var(--border-subtle);
+  overflow-y: auto;
+  scroll-snap-align: start;
+}
+
+@supports (animation-timeline: scroll()) {
+  .aether-drawer {
+    timeline-scope: --aether-drawer-fade;
+    animation: aether-fade-drawer-backdrop linear both;
+    animation-timeline: --aether-drawer-fade;
+  }
+  .aether-drawer-scroller {
+    scroll-timeline: --aether-drawer-fade x;
+  }
+  @property --drawer-backdrop {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+  }
+  @keyframes aether-fade-drawer-backdrop {
+    0% {
+      --drawer-backdrop: 1;
+    }
+    100% {
+      --drawer-backdrop: 0;
+    }
+  }
+}
+
+/* Persistent Top-Layer Toast Popovers */
+.aether-toast-stack {
+  position: fixed;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  max-width: min(24rem, calc(100vw - 2rem));
+  pointer-events: none;
+}
+
+.aether-toast[popover] {
+  position: static;
+  margin: 0;
+  inset: auto;
+  pointer-events: auto;
+  border-radius: 0.875rem;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  padding: 0.75rem 0.875rem;
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out, display, overlay;
+  transition-behavior: allow-discrete;
+}
+
+@starting-style {
+  .aether-toast[popover]:popover-open {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aether-toast[popover] {
+    transition: none;
+  }
+}
+
+/* Auto-sizing Composer Textarea with Grid Mirror Fallback */
+.aether-composer-input {
+  field-sizing: content;
+  width: 100%;
+  height: auto;
+  min-block-size: 1.5lh;
+  max-block-size: 11lh;
+  resize: none;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  line-height: 1.5;
+  border: 0;
+  outline: none;
+  overflow-y: auto;
+}
+
+@supports not (field-sizing: content) {
+  .aether-grow-wrap {
+    display: grid;
+  }
+  .aether-grow-wrap::after,
+  .aether-grow-wrap > textarea {
+    grid-area: 1 / 1 / 2 / 2;
+    font: inherit;
+    line-height: 1.5;
+    padding: 0;
+    border: 0;
+  }
+  .aether-grow-wrap::after {
+    content: attr(data-replicated-value) " ";
+    white-space: pre-wrap;
+    visibility: hidden;
+    max-block-size: 16.5rem;
+    overflow: hidden;
+  }
+  .aether-grow-wrap > textarea {
+    max-block-size: 16.5rem;
+    overflow-y: auto;
+  }
+}
+
+/* Ambient Futuristic Aura Background */
+.aether-aura {
+  background-image:
+    radial-gradient(60% 42% at 50% -10%, color-mix(in oklab, var(--accent-primary) 16%, transparent), transparent 72%),
+    radial-gradient(45% 35% at 85% 15%, color-mix(in oklab, var(--accent-secondary) 12%, transparent), transparent 70%);
+}
+
+/* Prose & Markdown Styling */
+.aether-prose {
+  font-size: 0.9625rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  color: var(--text-primary);
+}
+
+.aether-prose > *:first-child {
+  margin-top: 0;
+}
+
+.aether-prose > *:last-child {
+  margin-bottom: 0;
+}
+
+.aether-prose p {
+  margin: 0.75em 0;
+  text-wrap: pretty;
+}
+
+.aether-prose h1,
+.aether-prose h2,
+.aether-prose h3,
+.aether-prose h4 {
+  margin: 1.25em 0 0.5em;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.aether-prose h1 { font-size: 1.35rem; }
+.aether-prose h2 { font-size: 1.18rem; }
+.aether-prose h3 { font-size: 1.05rem; }
+
+.aether-prose ul,
+.aether-prose ol {
+  margin: 0.65em 0;
+  padding-inline-start: 1.4rem;
+}
+
+.aether-prose ul { list-style-type: disc; }
+.aether-prose ol { list-style-type: decimal; }
+.aether-prose li { margin: 0.3em 0; }
+
+.aether-prose blockquote {
+  margin: 0.9em 0;
+  padding: 0.45rem 0.9rem;
+  border-inline-start: 3px solid var(--accent-primary);
+  background: color-mix(in oklab, var(--accent-primary) 7%, transparent);
+  border-radius: 0 0.5rem 0.5rem 0;
+  color: var(--text-secondary);
+}
+
+.aether-prose a {
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.aether-prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  margin: 1.25em 0;
+}
+
+.aether-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.9em 0;
+  font-size: 0.875rem;
+}
+
+.aether-prose th,
+.aether-prose td {
+  border: 1px solid var(--border-subtle);
+  padding: 0.5rem 0.75rem;
+  text-align: start;
+}
+
+.aether-prose th {
+  background: color-mix(in oklab, var(--bg-elevated) 85%, var(--accent-primary) 15%);
+  font-weight: 600;
+}
+
+.aether-prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.14em 0.38em;
+  border-radius: 0.375rem;
+  background: color-mix(in oklab, var(--bg-elevated) 80%, var(--accent-primary) 12%);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Code Blocks stay high-contrast dark obsidian across themes */
+.aether-code-card {
+  color-scheme: dark;
+  background: #0b0f17;
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 0.75rem;
+  margin: 0.9em 0;
+  overflow: hidden;
+}
+
+.aether-code-card pre {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.aether-code-card .hljs-keyword,
+.aether-code-card .hljs-selector-tag,
+.aether-code-card .hljs-title.function_ {
+  color: #7dd3fc;
+}
+.aether-code-card .hljs-string,
+.aether-code-card .hljs-attr {
+  color: #86efac;
+}
+.aether-code-card .hljs-number,
+.aether-code-card .hljs-literal {
+  color: #fca5a5;
+}
+.aether-code-card .hljs-comment {
+  color: #64748b;
+  font-style: italic;
+}
+.aether-code-card .hljs-type,
+.aether-code-card .hljs-built_in,
+.aether-code-card .hljs-class .hljs-title {
+  color: #c4b5fd;
+}
+
+/* Streaming pulse dot */
+@keyframes aether-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+.aether-thinking-dot {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: aether-pulse 1.3s ease-in-out infinite;
+  }
+}
+
+/* Custom subtle glass surface utility */
+.aether-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.aether-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.aether-btn-primary {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  color: var(--accent-contrast);
+  font-weight: 600;
+  transition: filter 0.15s ease, transform 0.12s ease;
+}
+
+.aether-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.aether-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

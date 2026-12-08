@@ -1,0 +1,29 @@
+# Dependencies
+node_modules
+/node_modules/
+node_modules*
+/.pnp
+.pnp.*
+
+# Next.js
+.next
+/.next/
+/out/
+
+# Local SQLite database & uploads
+data
+/data/
+*.nosync
+*.db
+*.db-wal
+*.db-shm
+
+# Environment files
+.env
+.env*.local
+
+# Logs & misc
+npm-debug.log*
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
